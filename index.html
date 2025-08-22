@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Good House Keeping - Premium domestic staffing solutions with verified, trained professionals">
+    <meta name="theme-color" content="#dc2626">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        body { 
+            font-family: 'Poppins', sans-serif;
+            padding-top: 90px; /* Add padding to prevent content from hiding behind fixed header */
+        }
+        .gradient-bg { 
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.9) 0%, rgba(153, 27, 27, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); 
+            background-size: cover;
+            background-position: center;
+        }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(220, 38, 38, 0.15); }
+        .professional-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 16px;
+        }
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999; /* Maximum z-index to ensure header is always on top */
+        }
+        
+        /* Hamburger Menu Styles */
+        .hamburger-menu {
+            width: 30px;
+            height: 24px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        
+        .hamburger-menu span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 3px;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        /* Animation for the hamburger to X transformation */
+        .hamburger-menu.open span:nth-child(1) {
+            transform: translateY(10px) rotate(45deg);
+        }
+        
+        .hamburger-menu.open span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger-menu.open span:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        
+        /* Mobile menu dropdown animation */
+        #mobile-menu {
+            transition: all 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+            position: absolute;
+            width: 100%;
+            left: 0;
+            top: 90px; /* Adjust based on your header height */
+            z-index: 1000;
+        }
+        
+        #mobile-menu:not(.hidden) {
+            max-height: 300px; /* Adjust based on your menu size */
+            overflow-y: auto;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        /* Fix for pricing cards */
+        #pricing .card-hover {
+            z-index: 0;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            h2.text-6xl {
+                font-size: 2.5rem;
+            }
+            h3.text-5xl {
+                font-size: 2rem;
+            }
+            .text-xl {
+                font-size: 1rem;
+            }
+            .py-24 {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+            .py-20 {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+            .mb-16 {
+                margin-bottom: 2rem;
+            }
+            .card-pricing {
+                margin-bottom: 2rem;
+            }
+            
+            /* Improved mobile responsiveness */
+            body {
+                padding-top: 70px; /* Smaller padding for mobile */
+            }
+            
+            /* Adjust container padding */
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            /* Better image sizing on mobile */
+            .card-hover img {
+                width: 100px;
+                height: 100px;
+            }
+            
+            /* Adjust spacing for mobile */
+            .p-8 {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Small phones */
+        @media (max-width: 480px) {
+            h2.text-6xl {
+                font-size: 2rem;
+            }
+            h3.text-5xl {
+                font-size: 1.75rem;
+            }
+            
+            /* Adjust logo size for very small screens */
+            .w-14.h-14 {
+                width: 2.5rem;
+                height: 2.5rem;
+            }
+            
+            /* Ensure buttons don't overflow */
+            button.px-10 {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-2xl fixed-header">
+        <div class="container mx-auto px-6 py-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-white rounded-lg flex items-center justify-center shadow-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=150&auto=format&fit=crop&ixlib=rb-4.0.3" 
+                             alt="Good House Keeping Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">Good House Keeping</h1>
+                        <p class="text-red-100 text-sm">Premium Staffing Solutions</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#services" class="hover:text-red-200 transition-colors font-medium">Services</a>
+                    <a href="#pricing" class="hover:text-red-200 transition-colors font-medium">Pricing</a>
+                    <a href="#training" class="hover:text-red-200 transition-colors font-medium">Training</a>
+                    <a href="#testimonials" class="hover:text-red-200 transition-colors font-medium">Testimonials</a>
+                    <a href="#franchise" class="hover:text-red-200 transition-colors font-medium">Franchise</a>
+                    <a href="#contact" class="hover:text-red-200 transition-colors font-medium">Contact</a>
+                </nav>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="hamburger-menu focus:outline-none p-2">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden bg-red-800 md:hidden">
+            <div class="container mx-auto px-4 py-4 space-y-2">
+                <a href="#services" class="block px-4 py-3 text-white hover:bg-red-700 rounded font-medium text-center">Services</a>
+                <a href="#pricing" class="block px-4 py-3 text-white hover:bg-red-700 rounded font-medium text-center">Pricing</a>
+                <a href="#training" class="block px-4 py-3 text-white hover:bg-red-700 rounded font-medium text-center">Training</a>
+                <a href="#testimonials" class="block px-4 py-3 text-white hover:bg-red-700 rounded font-medium text-center">Testimonials</a>
+                <a href="#franchise" class="block px-4 py-3 text-white hover:bg-red-700 rounded font-medium text-center">Franchise</a>
+                <a href="#contact" class="block px-4 py-3 text-white hover:bg-red-700 rounded font-medium text-center">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-24">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-6xl font-bold mb-8 tracking-tight">Premium Domestic Staffing Solutions</h2>
+            <p class="text-xl mb-10 max-w-4xl mx-auto leading-relaxed">Professional, trained, and verified domestic staff for your home and business needs. Currently serving Mumbai, expanding to Delhi NCR soon.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('services')" class="bg-white text-red-600 px-10 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors shadow-lg">
+                    Explore Services
+                </button>
+                <button onclick="scrollToSection('franchise')" class="border-2 border-white text-white px-10 py-4 rounded-lg font-semibold hover:bg-white hover:text-red-600 transition-colors">
+                    Franchise Opportunities
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Categories -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-5xl font-bold mb-4 text-gray-800">Our Professional Services</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive domestic staffing solutions with verified, trained professionals</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100 text-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=854&auto=format&fit=crop&ixlib=rb-4.0.3" 
+                         alt="Professional Chef" 
+                         class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-4 border-red-200">
+                    <h4 class="text-xl font-bold mb-3 text-gray-800">Professional Cooks</h4>
+                    <p class="text-gray-600 leading-relaxed">Expert culinary staff trained in hygiene standards, various cuisines, and dietary requirements</p>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100 text-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.0.3" 
+                         alt="Housekeeper" 
+                         class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-4 border-red-200">
+                    <h4 class="text-xl font-bold mb-3 text-gray-800">Housekeepers & Maids</h4>
+                    <p class="text-gray-600 leading-relaxed">Experienced cleaning professionals including specialized Japa maids for comprehensive home maintenance</p>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100 text-center overflow-hidden">
+                    <img src="https://th.bing.com/th/id/OIP.g_EN7nYYC4QBKDZllct_-AHaFv?w=225&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" 
+                         alt="Nanny with Child" 
+                         class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-4 border-red-200">
+                    <h4 class="text-xl font-bold mb-3 text-gray-800">Nannies</h4>
+                    <p class="text-gray-600 leading-relaxed">Qualified childcare specialists for infants, toddlers, and children with early development training</p>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100 text-center overflow-hidden">
+                    <img src="https://investinginwomen.co.uk/wp-content/uploads/2021/01/Nanny-and-me.jpg" 
+                         alt="Baby Care" 
+                         class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-4 border-red-200">
+                    <h4 class="text-xl font-bold mb-3 text-gray-800">Aayas</h4>
+                    <p class="text-gray-600 leading-relaxed">Traditional caregivers specializing in newborn care, postpartum support, and infant health management</p>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100 text-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1576765608622-067973a79f53?q=80&w=874&auto=format&fit=crop&ixlib=rb-4.0.3" 
+                         alt="Senior Care" 
+                         class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-4 border-red-200">
+                    <h4 class="text-xl font-bold mb-3 text-gray-800">Senior & Patient Care</h4>
+                    <p class="text-gray-600 leading-relaxed">Compassionate caregivers trained in elderly care, medication management, and health monitoring</p>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100 text-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.0.3" 
+                         alt="Professional Driver" 
+                         class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-4 border-red-200">
+                    <h4 class="text-xl font-bold mb-3 text-gray-800">Professional Drivers</h4>
+                    <p class="text-gray-600 leading-relaxed">Licensed and experienced drivers for personal transportation with clean driving records</p>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100 text-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.0.3" 
+                         alt="Restaurant Staff" 
+                         class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-4 border-red-200">
+                    <h4 class="text-xl font-bold mb-3 text-gray-800">Restaurant Staff Service</h4>
+                    <p class="text-gray-600 leading-relaxed">Trained hospitality staff for restaurants, events, and commercial food service operations</p>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100 text-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.0.3" 
+                         alt="Staff Placement" 
+                         class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-4 border-red-200">
+                    <h4 class="text-xl font-bold mb-3 text-gray-800">Staff Placement Services</h4>
+                    <p class="text-gray-600 leading-relaxed">Complete recruitment, screening, and placement solutions for all domestic staffing needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6 relative" style="z-index: 1;">
+            <div class="text-center mb-16">
+                <h3 class="text-5xl font-bold mb-4 text-gray-800">Service Levels & Pricing</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Transparent pricing structure for all service categories</p>
+            </div>
+            
+            <!-- Full-Time Services -->
+            <div class="mb-16">
+                <h4 class="text-3xl font-bold mb-10 text-center text-gray-700">Full-Time Services (24 Hours)</h4>
+                <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <div class="card-hover bg-white p-10 rounded-2xl shadow-xl border-2 border-red-200">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                                <span class="text-3xl font-bold text-white">A</span>
+                            </div>
+                            <h5 class="text-2xl font-bold mb-3 text-gray-800">Premium Level</h5>
+                            <div class="text-4xl font-bold text-red-600 mb-3">₹50,000</div>
+                            <p class="text-gray-600 mb-6 text-lg">Monthly Salary</p>
+                            <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                                <p class="text-red-700 font-semibold">Our Fee: One Month Salary</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-hover bg-white p-10 rounded-2xl shadow-xl border-2 border-red-300 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2" style="z-index: 0;">
+                            <span class="bg-red-600 text-white px-4 py-2 rounded-full text-sm font-semibold">POPULAR</span>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-gradient-to-br from-red-600 to-red-700 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                                <span class="text-3xl font-bold text-white">B</span>
+                            </div>
+                            <h5 class="text-2xl font-bold mb-3 text-gray-800">Standard Level</h5>
+                            <div class="text-4xl font-bold text-red-600 mb-3">₹40,000</div>
+                            <p class="text-gray-600 mb-6 text-lg">Monthly Salary</p>
+                            <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                                <p class="text-red-700 font-semibold">Our Fee: One Month Salary</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-hover bg-white p-10 rounded-2xl shadow-xl border-2 border-red-200">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-gradient-to-br from-red-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                                <span class="text-3xl font-bold text-white">C</span>
+                            </div>
+                            <h5 class="text-2xl font-bold mb-3 text-gray-800">Basic Level</h5>
+                            <div class="text-4xl font-bold text-red-600 mb-3">₹30,000</div>
+                            <p class="text-gray-600 mb-6 text-lg">Monthly Salary</p>
+                            <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                                <p class="text-red-700 font-semibold">Our Fee: One Month Salary</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part-Time Services -->
+            <div class="bg-white p-12 rounded-2xl shadow-xl">
+                <h4 class="text-3xl font-bold mb-10 text-center text-gray-700">Part-Time Services</h4>
+                <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    <div class="text-center p-8 bg-gradient-to-br from-red-50 to-red-100 rounded-xl border border-red-200">
+                        <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white font-bold text-xl">4</span>
+                        </div>
+                        <div class="text-3xl font-bold text-red-600 mb-2">4 Hours</div>
+                        <p class="text-red-700 font-medium">Coming Soon</p>
+                    </div>
+                    <div class="text-center p-8 bg-gradient-to-br from-red-50 to-red-100 rounded-xl border border-red-200">
+                        <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white font-bold text-xl">8</span>
+                        </div>
+                        <div class="text-3xl font-bold text-red-600 mb-2">8 Hours</div>
+                        <p class="text-red-700 font-medium">Coming Soon</p>
+                    </div>
+                    <div class="text-center p-8 bg-gradient-to-br from-red-50 to-red-100 rounded-xl border border-red-200">
+                        <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white font-bold text-xl">12</span>
+                        </div>
+                        <div class="text-3xl font-bold text-red-600 mb-2">12 Hours</div>
+                        <p class="text-red-700 font-medium">Coming Soon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Section -->
+    <section id="training" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-5xl font-bold mb-4 text-gray-800">Comprehensive Training Program</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Professional development and skill enhancement for all domestic staff</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- General Training -->
+                <div class="bg-gradient-to-br from-red-50 to-red-100 p-10 rounded-2xl shadow-lg border border-red-200">
+                    <div class="flex items-center mb-8">
+                        <div class="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800">General Training for All Staff</h4>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Personal grooming and hygiene standards</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Language basics and professional communication</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Child and baby care handling techniques</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Senior citizen care and management</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Emergency situation response protocols</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Medication awareness and timely administration</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Basic first aid and safety training</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Household Training -->
+                <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-10 rounded-2xl shadow-lg border border-gray-200">
+                    <div class="flex items-center mb-8">
+                        <div class="w-12 h-12 bg-gray-600 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800">Household Management Skills</h4>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Punctuality and professional time management</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Professional bed making techniques</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Advanced dusting and cleaning methods</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Mopping techniques and floor care</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Vacuum cleaner operation and maintenance</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Surface-specific cleaning techniques</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Bathroom cleaning and sanitization</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Utensil washing and kitchen maintenance</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Stain removal and fabric care</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Ironing and garment care techniques</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Professional communication and respect</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cooking Training -->
+                <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-10 rounded-2xl shadow-lg border border-orange-200">
+                    <div class="flex items-center mb-8">
+                        <div class="w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.20-1.10-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800">Specialized Cook Training</h4>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-orange-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Vegetable washing and preparation techniques</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-orange-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Kitchen cleanliness and hygiene standards</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-orange-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Food hygiene and safety protocols</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-orange-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Raw and cooked food separation practices</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-orange-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Proper usage of oils and spice management</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verification -->
+                <div class="bg-gradient-to-br from-red-50 to-red-100 p-10 rounded-2xl shadow-lg border border-red-200">
+                    <div class="flex items-center mb-8">
+                        <div class="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800">Background Verification</h4>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Comprehensive police background checks</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Aadhaar verification and validation</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Previous employer reference checks</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></span>
+                            <span class="text-gray-700 font-medium">Document authentication and verification</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Franchise Section -->
+    <section id="franchise" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-5xl font-bold mb-4 text-gray-800">Franchise & Partnership Opportunities</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Join our growing network of successful domestic staffing partners</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-gray-800">Agent Program</h4>
+                                <p class="text-gray-600">Become an authorized agent and earn competitive commissions on successful placements</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-1 16H9V7h9v14z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-gray-800">Outsourcing Partnership</h4>
+                                <p class="text-gray-600">Partner with us for bulk staffing requirements and receive attractive commission structures</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-gray-800">Full Support System</h4>
+                                <p class="text-gray-600">Complete training, marketing materials, and ongoing support for all partners</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-red-50 to-red-100 p-10 rounded-2xl">
+                    <h4 class="text-2xl font-bold mb-6 text-gray-800">Partnership Benefits</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                            <span class="text-gray-700">Competitive commission rates</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                            <span class="text-gray-700">Established brand recognition</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                            <span class="text-gray-700">Comprehensive training programs</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                            <span class="text-gray-700">Marketing and promotional support</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                            <span class="text-gray-700">Ongoing business development assistance</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                            <span class="text-gray-700">Access to verified staff database</span>
+                        </li>
+                    </ul>
+                    <button onclick="showFranchiseInfo()" class="mt-8 bg-red-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors w-full">
+                        Learn More About Partnership
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Areas -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-4xl font-bold mb-8 text-gray-800">Service Areas</h3>
+            <div class="max-w-5xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 p-8 rounded-xl shadow-lg border border-red-200">
+                        <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4 text-gray-800">Currently Serving</h4>
+                        <div class="text-xl text-red-600 font-semibold mb-6">Mumbai</div>
+                        <div class="border-t border-red-200 pt-6">
+                            <h5 class="text-lg font-semibold mb-2 text-gray-700">Expanding Soon</h5>
+                            <div class="text-lg text-orange-600 font-medium">Delhi NCR</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rounded-xl shadow-lg overflow-hidden">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241317.1160978339!2d72.74110193988395!3d19.082197839427446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1692730562852!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="450" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-5xl font-bold mb-4 text-gray-800">Client Testimonials</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">What our satisfied clients have to say about our services</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Testimonial 1 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+                    <div class="flex flex-col items-center">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=761&auto=format&fit=crop&ixlib=rb-4.0.3" 
+                             alt="Client" class="w-24 h-24 rounded-full object-cover mb-4 border-4 border-red-100">
+                        <div class="text-yellow-400 flex mb-3">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-center italic mb-4">"The house staff provided by Good House Keeping has exceeded our expectations. They are professional, well-trained, and extremely reliable."</p>
+                    <h5 class="font-bold text-center text-gray-800">Priya Sharma</h5>
+                    <p class="text-sm text-center text-gray-500">Mumbai</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+                    <div class="flex flex-col items-center">
+                        <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.0.3" 
+                             alt="Client" class="w-24 h-24 rounded-full object-cover mb-4 border-4 border-red-100">
+                        <div class="text-yellow-400 flex mb-3">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-center italic mb-4">"The chef we hired through Good House Keeping is fantastic. He understands our dietary needs and prepares meals that our whole family loves."</p>
+                    <h5 class="font-bold text-center text-gray-800">Raj Malhotra</h5>
+                    <p class="text-sm text-center text-gray-500">Mumbai</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+                    <div class="flex flex-col items-center">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=776&auto=format&fit=crop&ixlib=rb-4.0.3" 
+                             alt="Client" class="w-24 h-24 rounded-full object-cover mb-4 border-4 border-red-100">
+                        <div class="text-yellow-400 flex mb-3">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-center italic mb-4">"Finding a qualified nanny was so easy with Good House Keeping. The staff is thorough in their screening process and found us the perfect match."</p>
+                    <h5 class="font-bold text-center text-gray-800">Neha Kapoor</h5>
+                    <p class="text-sm text-center text-gray-500">Mumbai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-5xl font-bold mb-4 text-gray-800">Contact Us</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Get in touch with our professional team for all your domestic staffing needs</p>
+            </div>
+            
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-3 gap-8">
+                <!-- Main Contact Card -->
+                <div class="lg:col-span-2 bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="gradient-bg p-8 text-white">
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-xl flex items-center justify-center">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-bold">Good House Keeping</h4>
+                                <p class="text-red-100">Premium Domestic Staffing Solutions</p>
+                            </div>
+                        </div>
+                        <p class="text-lg text-red-100">Professional, verified, and trained domestic staff for your home and business needs.</p>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Contact Information -->
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-1">Phone</h5>
+                                        <p class="text-gray-600">+91-XXXX-XXXXXX</p>
+                                        <p class="text-sm text-gray-500">Mon-Sat, 9 AM - 7 PM</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-1">Email</h5>
+                                        <p class="text-gray-600">info@goodhousekeeping.com</p>
+                                        <p class="text-sm text-gray-500">We'll respond within 24 hours</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-1">Service Areas</h5>
+                                        <p class="text-gray-600">Mumbai (Current)</p>
+                                        <p class="text-sm text-gray-500">Delhi NCR (Coming Soon)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Services Overview -->
+                            <div class="space-y-4">
+                                <h5 class="font-bold text-gray-800 text-lg mb-4">Our Services</h5>
+                                <div class="space-y-3">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                                        <span class="text-gray-700">Professional Cooks</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                                        <span class="text-gray-700">Housekeepers & Maids</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                                        <span class="text-gray-700">Nannies & Ayas</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                                        <span class="text-gray-700">Senior & Patient Care</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                                        <span class="text-gray-700">Professional Drivers</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                                        <span class="text-gray-700">Restaurant Service</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Cards -->
+                <div class="space-y-6">
+                    <!-- Get Quote Card -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-red-600">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h8c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 7h-2v2h2v-2zm0-3h-2v2h2V6z"/>
+                                </svg>
+                            </div>
+                            <h5 class="font-bold text-gray-800">Get Quote</h5>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Request a personalized quote for your staffing needs</p>
+                        <button onclick="showContactInfo()" class="w-full bg-red-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                            Request Quote
+                        </button>
+                    </div>
+                    
+                    <!-- Training Card -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-gray-600">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+                                </svg>
+                            </div>
+                            <h5 class="font-bold text-gray-800">Training</h5>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Professional training programs for domestic staff</p>
+                        <button onclick="showTrainingInfo()" class="w-full bg-gray-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-gray-700 transition-colors">
+                            Learn More
+                        </button>
+                    </div>
+                    
+                    <!-- Franchise Card -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-orange-600">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-orange-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-1 16H9V7h9v14z"/>
+                                </svg>
+                            </div>
+                            <h5 class="font-bold text-gray-800">Franchise</h5>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Join our network as an agent or partner</p>
+                        <button onclick="showFranchiseInfo()" class="w-full bg-orange-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-orange-700 transition-colors">
+                            Partnership Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Info Modal -->
+            <div id="contactInfo" class="mt-8 max-w-2xl mx-auto p-6 bg-white rounded-xl shadow-lg border border-red-200 hidden">
+                <div class="text-center">
+                    <h5 class="text-xl font-bold mb-4 text-gray-800">Contact Information</h5>
+                    <div class="grid md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 bg-red-50 rounded-lg">
+                            <div class="font-semibold text-red-800 mb-1 text-center">Phone</div>
+                            <div class="text-gray-700 text-center">+91-XXXX-XXXXXX</div>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded-lg">
+                            <div class="font-semibold text-red-800 mb-1 text-center">Email</div>
+                            <div class="text-gray-700 text-center">info@goodhousekeeping.co</div>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded-lg">
+                            <div class="font-semibold text-red-800 mb-1 text-center">Hours</div>
+                            <div class="text-gray-700 text-center">Mon-Sat, 9 AM - 7 PM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-4 mb-6">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-lg">
+                        <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h5 class="text-2xl font-bold">Good House Keeping</h5>
+                        <p class="text-red-100 text-sm">Premium Staffing Solutions</p>
+                    </div>
+                </div>
+                <p class="text-red-100 mb-6 text-lg">Professional, Verified, Trusted</p>
+                <div class="border-t border-red-400 pt-6">
+                    <p class="text-sm text-red-200">© 2024 Good House Keeping. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        function showContactInfo() {
+            const contactInfo = document.getElementById('contactInfo');
+            contactInfo.classList.toggle('hidden');
+        }
+
+        function showTrainingInfo() {
+            alert('Training Services:\n\n• Staff training for existing employees\n• Skill enhancement programs\n• Certification courses\n• Custom training modules\n\nContact us for detailed training packages and pricing.');
+        }
+
+        function showFranchiseInfo() {
+            alert('Franchise & Partnership Opportunities:\n\n• Agent Program - Earn competitive commissions\n• Outsourcing Partnership - Bulk staffing solutions\n• Complete training and support provided\n• Marketing materials included\n• Established brand recognition\n\nContact us to learn more about joining our network!');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                // Toggle the open class for the hamburger menu animation
+                this.classList.toggle('open');
+            });
+            
+            // Close mobile menu when clicking on a mobile menu link
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.classList.remove('open');
+                });
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9733277b85fbfcad',t:'MTc1NTg3MzkyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
